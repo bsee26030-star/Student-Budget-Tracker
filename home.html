@@ -1,0 +1,804 @@
+j<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Student Budget Tracker | Home</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --page: #0b1220;
+  --surface: #121e30;
+  --surface-raised: #18263a;
+  --border: #293a50;
+  --text: #edf4fb;
+  --muted: #a4b4c8;
+  --accent: #55e0c0;
+  --accent-strong: #20b89d;
+  --warning: #ffbf69;
+  --danger: #ff8c8c;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px max(24px, calc((100% - 1120px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--accent);
+  font-size: 1.08rem;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  padding: 8px 13px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+nav a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+main {
+  width: min(1120px, calc(100% - 40px));
+  margin: 42px auto 64px;
+}
+
+.narrow {
+  width: min(700px, calc(100% - 40px));
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 1.28rem;
+  line-height: 1.3;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 300px;
+  margin-bottom: 48px;
+  padding: clamp(28px, 6vw, 62px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 90% 35%, #184d4b 0, transparent 38%), linear-gradient(130deg, #16283a, #111b2b 68%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.hero > div:first-child {
+  max-width: 650px;
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+
+.hero-mark {
+  display: grid;
+  flex: 0 0 140px;
+  width: 140px;
+  height: 140px;
+  place-items: center;
+  border: 1px solid #34786f;
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 5rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.button-link,
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.button-link,
+.primary-button {
+  background: var(--accent);
+  color: #09221e;
+}
+
+.button-link:hover,
+.primary-button:hover {
+  background: #79ebd1;
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.section-heading,
+.summary-intro,
+.budget-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.summary-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.stat-card,
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 20px;
+}
+
+.stat-card p {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.stat-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: clamp(1.05rem, 2vw, 1.42rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card strong.negative {
+  color: var(--danger);
+}
+
+.card {
+  margin-bottom: 20px;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.page-intro {
+  margin-bottom: 24px;
+}
+
+.page-intro > p:last-child,
+.budget-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.summary-intro {
+  margin-bottom: 22px;
+}
+
+.month-picker {
+  flex: 0 0 190px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field label,
+.field legend {
+  color: var(--text);
+  font-weight: 650;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 12px;
+  background: #0c1625;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #55e0c080;
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+input::placeholder {
+  color: #8293a8;
+}
+
+.form-card {
+  display: grid;
+  gap: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.payment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.payment-options legend {
+  margin-bottom: 10px;
+}
+
+.payment-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.payment-options input {
+  width: 17px;
+  min-height: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--accent-strong);
+}
+
+.budget-setting {
+  padding: 14px 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.budget-setting summary {
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.budget-setting .field {
+  margin-top: 16px;
+}
+
+small,
+.privacy-note {
+  color: var(--muted);
+}
+
+.primary-button {
+  justify-self: start;
+  min-width: 150px;
+}
+
+.form-message,
+.notice {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--accent);
+}
+
+.warning {
+  color: var(--warning) !important;
+}
+
+.privacy-note {
+  font-size: 0.9rem;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.budget-card {
+  margin-bottom: 24px;
+}
+
+.budget-form {
+  display: flex;
+  flex: 0 1 420px;
+  gap: 10px;
+}
+
+.chart {
+  display: grid;
+  gap: 17px;
+}
+
+.chart-row {
+  display: grid;
+  gap: 6px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chart-label strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  height: 9px;
+  overflow: hidden;
+  background: #27364a;
+  border-radius: 99px;
+}
+
+.bar-fill {
+  height: 100%;
+  min-width: 0;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  border-radius: inherit;
+  transition: width 180ms ease;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+td {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.numeric {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove-button {
+  padding: 5px 9px;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid #70444a;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.remove-button:hover {
+  background: #3a2229;
+}
+
+.empty-state {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+footer {
+  padding: 22px 20px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 850px) {
+  .summary-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px;
+  }
+
+  nav {
+    width: 100%;
+    gap: 2px;
+  }
+
+  nav a {
+    padding: 7px 9px;
+    font-size: 0.86rem;
+  }
+
+  main,
+  .narrow {
+    width: min(100% - 28px, 1120px);
+    margin-top: 26px;
+  }
+
+  .hero {
+    min-height: 0;
+    margin-bottom: 32px;
+    padding: 28px 22px;
+  }
+
+  .hero-mark {
+    display: none;
+  }
+
+  .stats-grid,
+  .summary-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-card p {
+    min-height: 2.5em;
+    font-size: 0.82rem;
+  }
+
+  .section-heading,
+  .summary-intro,
+  .budget-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .month-picker {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .budget-form {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .budget-form .secondary-button {
+    flex: 0 0 auto;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="home.html">Student Budget Tracker</a>
+    <nav aria-label="Main navigation">
+      <a href="home.html" aria-current="page">Overview</a>
+      <a href="expense.html">Add expense</a>
+      <a href="summary.html">Monthly summary</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">A clearer view of your money</p>
+        <h1>Small choices. Better money habits.</h1>
+        <p>Keep track of everyday spending, see where your money goes, and stay close to your monthly budget. Your records stay in this browser.</p>
+        <a class="button-link" href="expense.html">Log an expense</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">₹</div>
+    </section>
+
+    <section aria-labelledby="month-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your current month</p>
+          <h2 id="month-heading">Monthly snapshot</h2>
+        </div>
+        <a class="text-link" href="summary.html">View full summary <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p>Monthly budget</p>
+          <strong id="budget-total">Rs. 0.00</strong>
+        </article>
+        <article class="stat-card">
+          <p>Total spent</p>
+          <strong id="spent-total">Rs. 0.00</strong>
+        </article>
+        <article class="stat-card">
+          <p>Budget remaining</p>
+          <strong id="remaining-total">Rs. 0.00</strong>
+        </article>
+        <article class="stat-card">
+          <p>Expenses logged</p>
+          <strong id="expense-count">0</strong>
+        </article>
+      </div>
+      <p class="notice" id="home-message" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Latest activity</p>
+          <h2>Recent expenses</h2>
+        </div>
+        <a class="text-link" href="expense.html">Add another <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Expense</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col" class="numeric">Amount</th></tr>
+          </thead>
+          <tbody id="recent-expenses"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="empty-recent">No expenses recorded this month yet. Add your first expense to get started.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for students. Your financial data is stored locally in this browser.</p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var storageKey = "studentBudgetTracker.v1";
+      var message = document.getElementById("home-message");
+      var expenseBody = document.getElementById("recent-expenses");
+
+      function money(value) {
+        return "Rs. " + Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function monthKey(date) {
+        return date.slice(0, 7);
+      }
+
+      function currentMonth() {
+        var date = new Date();
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+      }
+
+      function readData() {
+        var saved = localStorage.getItem(storageKey);
+        if (!saved) return { budgets: {}, expenses: [] };
+        var data = JSON.parse(saved);
+        if (!data || typeof data !== "object" || !data.budgets || !Array.isArray(data.expenses)) {
+          throw new Error("Saved tracker data is not in the expected format.");
+        }
+        return data;
+      }
+
+      function addCell(row, value, className) {
+        var cell = document.createElement("td");
+        cell.textContent = value;
+        if (className) cell.className = className;
+        row.appendChild(cell);
+      }
+
+      try {
+        var data = readData();
+        var activeMonth = currentMonth();
+        var expenses = data.expenses.filter(function (expense) {
+          return expense && typeof expense.date === "string" && monthKey(expense.date) === activeMonth;
+        });
+        var spent = expenses.reduce(function (sum, expense) { return sum + Number(expense.amount || 0); }, 0);
+        var budget = Number(data.budgets[activeMonth] || 0);
+
+        document.getElementById("budget-total").textContent = money(budget);
+        document.getElementById("spent-total").textContent = money(spent);
+        document.getElementById("remaining-total").textContent = money(budget - spent);
+        document.getElementById("expense-count").textContent = String(expenses.length);
+        document.getElementById("remaining-total").classList.toggle("negative", budget - spent < 0);
+
+        expenses.slice().sort(function (a, b) { return b.date.localeCompare(a.date) || Number(b.createdAt || 0) - Number(a.createdAt || 0); })
+          .slice(0, 5).forEach(function (expense) {
+            var row = document.createElement("tr");
+            addCell(row, expense.name || "Untitled expense");
+            addCell(row, expense.category || "Other");
+            addCell(row, expense.date);
+            addCell(row, money(expense.amount), "numeric");
+            expenseBody.appendChild(row);
+          });
+        document.getElementById("empty-recent").hidden = expenses.length > 0;
+        if (budget > 0 && spent > budget) {
+          message.textContent = "You are over your monthly budget. Review your spending in the summary.";
+          message.classList.add("warning");
+        } else if (budget > 0) {
+          message.textContent = "You are within your monthly budget. Keep it up!";
+        } else {
+          message.textContent = "Set a monthly budget when adding an expense to start tracking your limit.";
+        }
+      } catch (error) {
+        message.textContent = "Could not read your saved data: " + error.message;
+        message.classList.add("warning");
+      }
+    }());
+  </script>
+</body>
+</html>
